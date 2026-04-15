@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro Fintech</title>
+
+<style>
+    body{
+        font-family: Arial;
+        background:#f2f2f2;
+    }
+
+    form{
+        background:white;
+        width:300px;
+        margin:50px auto;
+        padding:20px;
+        border-radius:10px;
+    }
+
+    input{
+        width:100%;
+        padding:8px;
+        margin:5px 0;
+    }
+
+    .sucesso{
+        border:2px solid green;
+    }
+
+    .erro{
+        border:2px solid red;
+    }
+</style>
+</head>
+<body>
+
+<form>
+    <h2>Cadastro</h2>
+
+    <input type="text" id="nome" placeholder="Nome Completo">
+    <input type="email" id="email" placeholder="E-mail">
+    <input type="text" id="cpf" placeholder="CPF">
+    <input type="date" id="nascimento">
+    <input type="password" id="senha" placeholder="Senha">
+
+<button type="button" onclick="cadastrarUsuario()">Enviar</button>
+
+<ul id="listaUsuarios"></ul>
+</form>
+
+<script>
+let cpf = document.getElementById("cpf");
+
+cpf.addEventListener("input", function(){
+    let valor = cpf.value.replace(/\D/g,"");
+
+    valor = valor.replace(/(\d{3})(\d)/,"$1.$2");
+    valor = valor.replace(/(\d{3})(\d)/,"$1.$2");
+    valor = valor.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+
+    cpf.value = valor;
+});
+</script>
+
+</body>
+</html>
